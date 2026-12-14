@@ -59,7 +59,7 @@ My added test: `followups: 0.5` is rejected with `422`.
 | Day | Evidence | Link |
 |---|---|---|
 | Day 1 | Actions run for commit `517de2c` — Install and test: `8 passed` | [Run #4](https://github.com/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani/actions/runs/49091508988) |
-| Day 2 | Compose run: HTTP smoke result, port, image title | PASTE_LINK |
+| Day 2 | Compose run: HTTP smoke result, port, image title | [Run #7](https://github.com/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani/actions/runs/49241299053) — commit `3cc8e60`: 13 passed; smoke normal/high/422 PASS; 127.0.0.1:8081 and OCI title PASS |
 | Day 3 | Reviewed PR | PASTE_LINK |
 | Day 3 | Red run / green run after the fix | PASTE_LINK / PASTE_LINK |
 | Day 3 | Release, staging run, image digest | PASTE_LINK / PASTE_LINK / PASTE_DIGEST |
