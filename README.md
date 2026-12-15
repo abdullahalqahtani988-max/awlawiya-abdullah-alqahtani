@@ -20,8 +20,8 @@ The service does **not** connect to a real ticketing system. It never assigns, c
 
 **Full run (after Day 3):**
 
-1. Open [the notebook after merge](PASTE_NOTEBOOK_LINK).
-2. Open the [green Stage 3 Actions run](PASTE_RUN_LINK) and download/extract `awlawiya-stage-3`.
+1. Open [the notebook after merge](https://github.com/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani/blob/main/notebooks/Awlawiya.ipynb).
+2. Open the [green Stage 3 Actions run](https://github.com/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani/actions/runs/49502140599) and download/extract `awlawiya-stage-3`.
 3. From the extracted folder, with Docker Compose available, run:
 
 ```sh
@@ -62,10 +62,10 @@ My added test: `followups: 0.5` is rejected with `422`.
 |---|---|---|
 | Day 1 | Actions run for commit `517de2c` — Install and test: `8 passed` | [Run #4](https://github.com/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani/actions/runs/49091508988) |
 | Day 2 | Compose run: HTTP smoke result, port, image title | [Run #7](https://github.com/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani/actions/runs/49241299053) — commit `3cc8e60`: 13 passed; smoke normal/high/422 PASS; 127.0.0.1:8081 and OCI title PASS |
-| Day 3 | Reviewed PR | PASTE_LINK |
-| Day 3 | Red run / green run after the fix | PASTE_LINK / PASTE_LINK |
-| Day 3 | Release, staging run, image digest | PASTE_LINK / PASTE_LINK / PASTE_DIGEST |
-| Final | Last verified commit on `main` | PASTE_SHA |
+| Day 3 | Reviewed PR | [PR #1](https://github.com/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani/pull/1) — review by Mohammed (simulated reviewer) and my response; merged into `main` |
+| Day 3 | Red run / green run after the fix | [Run #12 red](https://github.com/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani/actions/runs/49498781979) (`score > 0.5`, `test_threshold_boundary` failed) / [Run #14](https://github.com/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani/actions/runs/49499086342) (Install and test green after restoring `score >= 0.5`); fully green after review: [Run #20](https://github.com/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani/actions/runs/49501162574) |
+| Day 3 | Release, staging run, image digest | [Release v1.0.0](https://github.com/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani/releases/tag/v1.0.0) / [staging job: HTTP acceptance passed](https://github.com/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani/actions/runs/49502140599/job/152416174655) / `ghcr.io/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani@sha256:762122cc93e003fd3801d93990fe88af460b397d7c58de8833c5f3061a486710` (publish succeeded on re-run attempt 2; attempt 1 was denied by the registry) |
+| Final | Last verified commit on `main` | `4f88687` (merge of PR #1, released as v1.0.0; [Run #22 on main](https://github.com/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani/actions/runs/49501866464)) |
 
 ## Architecture, decision and limitation
 
