@@ -30,6 +30,8 @@ docker compose run --rm --no-deps smoke
 docker compose down -v
 ```
 
+To run the smoke check from the host after `docker compose up --build --wait api`, pass the host port: `python scripts/smoke.py http://127.0.0.1:8081`. The script's default `http://127.0.0.1:8000` is the container-internal address used by the Compose healthcheck and the staging job.
+
 If Docker is not available locally, the linked hosted run is the execution record.
 
 ## API contract
