@@ -2,7 +2,7 @@
 
 Trainee: Abdullah Al-Qahtani · Branch: `workshop/abdullah`
 
-Status: **Day 2** — runtime, container and verification views are done. The delivery part (PR, release, image digest, staging) is finished on Day 3.
+Status: **Day 3 (complete)** — runtime, container and verification views are done. The delivery part (PR, release, image digest, staging) was completed on Day 3.
 
 ## Two views of the project
 
@@ -76,14 +76,20 @@ Colab: File → Save a copy in GitHub
   → upload artifact awlawiya-stage-2
 ```
 
-Day 3 (to finish): reviewed PR to my own `main` → release tag `vX.Y.Z` → image pushed to GHCR with a digest → fresh staging job pulls that digest and checks HTTP.
+Day 3 delivery (done): reviewed PR to my own `main` → release tag `vX.Y.Z` → image pushed to GHCR with a digest → fresh staging job pulls that digest and checks HTTP.
 
 ## Decisions
 
 - **Separation:** validation (FastAPI/Pydantic), the priority rule (`domain.py`), model loading (`model_adapter.py`) and settings (`settings.py`) are separate. So the threshold unit test uses a dummy model and needs neither FastAPI nor Docker, and changing the model path only needs `MODEL_PATH`.
 - **Failure behaviour:** *alive* (`/health`) means the process runs; *ready* (`/ready`) means the model is loaded. With a missing or corrupt model file the app is alive but not ready, and `/v1/predict` returns 503 instead of a wrong answer.
-- **Reproducibility:** each result is traced by the commit SHA, the Actions run, the artifact, and the model version (`synthetic-lr-v1`). The image digest is added on Day 3.
+- **Reproducibility:** each result is traced by the commit SHA, the Actions run, the artifact, and the model version (`synthetic-lr-v1`). Release `v1.0.0` (commit `4f88687`) was published as `ghcr.io/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani@sha256:762122cc93e003fd3801d93990fe88af460b397d7c58de8833c5f3061a486710`, and the staging job pulled that exact digest and passed HTTP acceptance.
 - **Limit:** the tests use fixed synthetic tickets. They prove the contract and the container behaviour, not the model's accuracy or fairness on real tickets, and not production load or security.
+
+## Day 3 evidence
+
+- Reviewed [PR #1](https://github.com/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani/pull/1): review by Mohammed (simulated reviewer), response, merged into `main` as `4f88687`.
+- Controlled regression: [Run #12](https://github.com/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani/actions/runs/49498781979) red (`score > 0.5`), [Run #14](https://github.com/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani/actions/runs/49499086342) Install and test green after the fix, [Run #20](https://github.com/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani/actions/runs/49501162574) fully green.
+- Release [v1.0.0](https://github.com/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani/releases/tag/v1.0.0): [Run #23](https://github.com/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani/actions/runs/49502140599) published the image (attempt 2; attempt 1 was denied by the registry) and the [staging job](https://github.com/abdullahalqahtani988-max/awlawiya-abdullah-alqahtani/actions/runs/49502140599/job/152416174655) passed HTTP acceptance.
 
 ## Day 2 evidence
 
