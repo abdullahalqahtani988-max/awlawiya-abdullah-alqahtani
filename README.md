@@ -71,3 +71,9 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) (started on Day 2).
 
 - **Engineering decision:** `followups` is a strict integer, so `0.5` returns `422`, while `hours_open` can be fractional.
 - **Limitation:** the tests check the service's behaviour on fixed synthetic cases; they do not measure the model's accuracy or fairness on real tickets.
+
+## Training-program attribution
+
+This project was completed for the **Software Engineering Practices for AI Systems** workshop (Awlawiya), a three-day program delivered by **SDAIA Academy**. Session: **December 2026**.
+
+Training-program reference: [SDAIA Academy on GitHub](https://github.com/SDAIAAcademy).
